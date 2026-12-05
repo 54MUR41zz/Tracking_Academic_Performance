@@ -78,8 +78,15 @@ public partial class DepartmentListForm : Form
 
         if (MessageDialogs.ConfirmDeletion(this, selectedDepartment.Name))
         {
-            departmentRepository.Delete(selectedDepartment.Id);
-            LoadDepartments();
+            try
+            {
+                departmentRepository.Delete(selectedDepartment.Id);
+                LoadDepartments();
+            }
+            catch (InvalidOperationException exception)
+            {
+                MessageDialogs.ShowOperationError(this, exception.Message);
+            }
         }
     }
 

@@ -9,6 +9,11 @@ public static class MessageDialogs
         MessageBox.Show(owner, message, "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 
+    public static void ShowOperationError(IWin32Window owner, string message)
+    {
+        MessageBox.Show(owner, message, "Ошибка операции", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+
     public static void ShowRowNotSelected(IWin32Window owner)
     {
         MessageBox.Show(
